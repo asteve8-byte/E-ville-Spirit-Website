@@ -300,7 +300,7 @@
           ["Merry Manor", 38.7963349052386, -89.92039878409, "SkullX.png", 40, 40, "A display of merry proportions that gives the whole neighborhood a festive glow."],
           ["Deck the Block", 38.7334228534488, -89.9605952092871, "SkullX.png", 40, 40, "The neighborhood that sleighs together, stays together."],
           ["Sleigh All Day", 38.858949940151525, -89.8925617633489, "SkullX.png", 40, 40, "A delightful dose of Christmas cheer."],
-          ["Carol of the Bulb", 38.792384483940545, -89.9643539028271, "SkullX.png", 40, 40, "A little something for both your eyes and your ears."],
+          ["Carol of the Bulbs", 38.792384483940545, -89.9643539028271, "SkullX.png", 40, 40, "A little something for both your eyes and your ears."],
           ["Let It Glow", 38.81127559414083, -89.9532046114804, "SkullX.png", 40, 40, "City Park is aglow with a beautiful light display."],
         ],
 
@@ -345,36 +345,42 @@
       syncRoadsVisibility();
       map.addListener("zoom_changed", syncRoadsVisibility);
 
-      /* ---------- City signs (center-anchored; visible only at zoom <= 13) ---------- */
-      const edwardsvilleMarker = new google.maps.Marker({
-        position: { lat: 38.81031437381295, lng: -89.95370662492188 },
-        map,
-        title: "Edwardsville",
-        icon: {
-          url: "EdwardsvilleSignX.png",
-          scaledSize: new google.maps.Size(130, 51.4),
-          anchor: new google.maps.Point(65, 25.7),
-          labelOrigin: new google.maps.Point(65, 25.7),
-        },
-      });
-      const glenCarbonMarker = new google.maps.Marker({
-        position: { lat: 38.748398403964465, lng: -89.98248601769215 },
-        map,
-        title: "Glen Carbon",
-        icon: {
-          url: "GlenCarbonSignX.png",
-          scaledSize: new google.maps.Size(100, 58.5),
-          anchor: new google.maps.Point(50, 29.5),
-          labelOrigin: new google.maps.Point(50, 29.5),
-        },
-      });
-      function syncDetailMarkersVisibility() {
+/* ---------- City signs (center-anchored; visible only at zoom <= 13) ---------- */
+const edwardsvilleMarker = new google.maps.Marker({
+  position: { lat: 38.81031437381295, lng: -89.95370662492188 },
+  map,
+  title: "Edwardsville",
+  zIndex: 2000,
+  icon: {
+    url: "EdwardsvilleSignX.png",
+    scaledSize: new google.maps.Size(130, 51.4),
+    anchor: new google.maps.Point(65, 25.7),
+    labelOrigin: new google.maps.Point(65, 25.7),
+  },
+});
+
+const glenCarbonMarker = new google.maps.Marker({
+  position: { lat: 38.748398403964465, lng: -89.98248601769215 },
+  map,
+  title: "Glen Carbon",
+  zIndex: 2000,
+  icon: {
+    url: "GlenCarbonSignX.png",
+    scaledSize: new google.maps.Size(100, 58.5),
+    anchor: new google.maps.Point(50, 29.5),
+    labelOrigin: new google.maps.Point(50, 29.5),
+  },
+});
+
+function syncCityMarkersVisibility() {
   const z = map.getZoom() ?? 0;
-  const show = SHOW_DETAIL_MARKERS && z >= 16;
-  detailMarkers.forEach(m => m.setVisible(show));
+  const visible = z <= 13;
+  edwardsvilleMarker.setVisible(visible);
+  glenCarbonMarker.setVisible(visible);
 }
-      syncCityMarkersVisibility();
-      map.addListener("zoom_changed", syncCityMarkersVisibility);
+
+syncCityMarkersVisibility();
+map.addListener("zoom_changed", syncCityMarkersVisibility);
 
       /* ---------- Detail markers (center-anchored; visible only at zoom >= 16) ---------- */
       const detailMarkers = [];
