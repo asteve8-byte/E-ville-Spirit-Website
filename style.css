@@ -416,17 +416,19 @@ header, section {
         radial-gradient(120% 80% at 20% 20%, #101b2f 0%, transparent 55%),
         radial-gradient(120% 80% at 80% 70%, #0a1221 0%, transparent 50%),
         linear-gradient(180deg, var(--navy1), var(--navy0));
-      width: fit-content; max-width: 240px; min-width: 160px;
+      width: fit-content; max-width: 300px; min-width: 160px;
       word-wrap: break-word; overflow-wrap: anywhere;
       box-shadow:0 2px 0 var(--gold-dark) inset, 0 0 0 3px rgba(0,0,0,.6);
     }
     .spooky-iw__inner { padding: 14px 56px 16px 16px !important; }
     .spooky-iw__title {
-      font-weight:800; letter-spacing:.06em; text-transform:uppercase;
-      font-size:15px; line-height:1.2;
-      text-shadow:0 1px 0 #000, 0 0 12px rgba(224,165,49,.35);
-      margin:0 0 8px; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-    }
+  font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+  font-size:15px; line-height:1.2;
+  text-shadow:0 1px 0 #000, 0 0 12px rgba(224,165,49,.35);
+  margin:0 0 8px; display:block;
+  white-space:normal;
+  overflow-wrap:break-word;
+}
     .spooky-iw__row { display:flex; align-items:center; gap:10px; flex-wrap: wrap; }
     .spooky-iw__desc { font-size:13px; line-height:1.35; opacity:.95; }
 
